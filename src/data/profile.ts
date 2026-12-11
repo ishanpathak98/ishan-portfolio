@@ -36,6 +36,11 @@ export const profile = {
   headline: "I keep systems shipping.",
   intro:
     "Three years of CI/CD, Kubernetes and cloud infrastructure. I have owned pipelines, platforms and the on-call pager — and moved deploys, costs and postmortems in the right direction.",
+  /** The PDF in public/resume — the same file Ishan sends to recruiters. */
+  resume: {
+    url: "/resume/Ishan-Pathak-Resume.pdf",
+    label: "Résumé (PDF)",
+  },
   /** Short line used under the 3D scene / footer. */
   standing:
     "Most recently at Paytm, running 300+ Airflow pipelines on EKS for analytics workloads.",

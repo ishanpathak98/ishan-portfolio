@@ -35,14 +35,17 @@ Node 20+ is expected. (Bun also works: `bun install && bun run dev`.)
 
 ```
 src/
-  scene/        Lattice, PipelineScene, CameraRig, Scene (fixed layer), SceneCanvas
+  scene/        Lattice, JarvisCore, PipelineScene, CameraRig, Scene (fixed layer), SceneCanvas
   sections/     Hero, Pipeline, Console, Experience, Projects, Contact
   components/fx/         Atmosphere, LiquidDivider, Parallax
   components/hud/        HudPanel, MatrixRain, Gauge, Sparkline
   components/reactbits/  SplitText, BlurText, CountUp, TiltedCard, Magnet,
                          ClickSpark, Particles, KineticText, ScrambleText, Marquee
   data/         profile.ts, experience.ts, console.ts, projects.ts  ← all copy
-  hooks/        useScrollProgress, useScrollVelocity, useDeviceTilt, useIsTouch
+  hooks/        useScrollProgress, useScrollVelocity, usePointerField,
+                useDeviceTilt, useIsTouch
+  public/resume/  Ishan-Pathak-Resume.pdf — the download linked in header, hero
+                  and contact
 ```
 
 ## Motion layers
@@ -57,7 +60,8 @@ work, and all of them switch off under `prefers-reduced-motion`.
 | Fluid & pyro | `fx/Atmosphere`, `fx/LiquidDivider`, `.fluid-glow` | Plume gradients, drifting liquid chapter seams, a slow blurred glow behind contact. |
 | Smear & motion blur | `.smear`, `useScrollVelocity` | Scroll velocity is damped into `--vel`; headline ghosts and a 1.15° skew lean with a flick and settle at rest. |
 | Morphing | `fx/LiquidDivider` | Three sine layers morph between chapters on the GSAP ticker. |
-| Parallax / 2.5D | `fx/Parallax`, `scene/CameraRig` | Transform-only layer drift with a shallow rotateX, plus the scroll-scrubbed 3D camera path. |
+| Parallax / 2.5D | `fx/Parallax`, `scene/CameraRig`, `usePointerField` | Transform-only layer drift with a shallow rotateX, a damped pointer that moves watermarks and headings at three depths, a camera that leans and rolls toward the cursor, plus the scroll-scrubbed 3D camera path. |
+| JARVIS core | `scene/JarvisCore` | Ember reactor heart behind the page: a pulsing core, a wireframe shell, three counter-rotating rings and a dust halo. It turns toward the pointer and surges on a tap. One small group, no React work per frame. |
 | Kinetic type | `reactbits/KineticText`, `ScrambleText`, `Marquee` | Masked word reveals, terminal-style decoding labels, and a velocity-aware ticker. |
 
 ## Design tokens
@@ -126,6 +130,6 @@ A workflow is included at `.github/workflows/deploy.yml`.
 Resume facts for the narrative chapters; project copy is read from the public
 repositories on `github.com/ishanpathak98` (descriptions and READMEs), with
 JARVIS written up in full from its own source. `src/data/projects.ts` holds the
-nine written-up repositories plus a shorter list of forks worth reading —
-`repo` is `null` only where nothing is published, and the card says so rather
-than linking nowhere.
+nine written-up repositories, followed by one link to the full archive rather
+than an index of every public repo. `repo` is `null` only where nothing is
+published, and the card says so rather than linking nowhere.

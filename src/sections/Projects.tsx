@@ -1,7 +1,7 @@
 import TiltedCard from "../components/reactbits/TiltedCard";
 import KineticText from "../components/reactbits/KineticText";
 import ScrambleText from "../components/reactbits/ScrambleText";
-import { githubProfile, moreRepos, projects } from "../data/projects";
+import { githubProfile, projects } from "../data/projects";
 
 const STATUS_LABEL: Record<string, string> = {
   shipped: "Shipped",
@@ -187,43 +187,16 @@ export default function Projects() {
         ))}
       </div>
 
-      <div className="mt-20 border-t border-line pt-8">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <p className="type-label">More on GitHub — originals and forks</p>
-          <a
-            href={githubProfile.url}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-ember"
-          >
-            {githubProfile.publicRepos} public repositories ↗
-          </a>
-        </div>
-
-        <ul className="mt-8 grid gap-x-10 gap-y-5 md:grid-cols-2">
-          {moreRepos.map((repo) => (
-            <li key={repo.name} className="border-t border-line/70 pt-3">
-              <div className="flex items-baseline justify-between gap-4">
-                <a
-                  href={repo.repo}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="font-mono text-xs text-ink transition-colors hover:text-ember"
-                >
-                  {repo.name} ↗
-                </a>
-                {repo.language ? (
-                  <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
-                    {repo.language}
-                  </span>
-                ) : null}
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-ink/55">
-                {repo.note}
-              </p>
-            </li>
-          ))}
-        </ul>
+      <div className="mt-16 flex flex-wrap items-baseline justify-between gap-3 border-t border-line pt-6">
+        <p className="type-label">Older work and experiments</p>
+        <a
+          href={githubProfile.url}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-ember"
+        >
+          Full archive on GitHub ↗
+        </a>
       </div>
     </section>
   );

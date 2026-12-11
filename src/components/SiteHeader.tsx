@@ -35,13 +35,23 @@ export default function SiteHeader() {
             ))}
           </nav>
 
-          <a
-            href="#contact"
-            onClick={tap}
-            className="border border-line px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-ember transition-colors duration-300 hover:border-ember hover:bg-ember hover:text-base"
-          >
-            Contact
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href={profile.resume.url}
+              download
+              onClick={tap}
+              className="hidden border border-line px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-ink transition-colors duration-300 hover:border-ink/50 sm:block"
+            >
+              Résumé
+            </a>
+            <a
+              href="#contact"
+              onClick={tap}
+              className="border border-line px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-ember transition-colors duration-300 hover:border-ember hover:bg-ember hover:text-base"
+            >
+              Contact
+            </a>
+          </div>
         </div>
       </div>
     </header>

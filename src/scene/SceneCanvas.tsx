@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Preload } from "@react-three/drei";
 import Lattice from "./Lattice";
+import JarvisCore from "./JarvisCore";
 import PipelineScene from "./PipelineScene";
 import CameraRig from "./CameraRig";
 
@@ -53,6 +54,7 @@ export default function SceneCanvas({ lowPower, dprMax }: SceneCanvasProps) {
       />
 
       <Lattice lowPower={lowPower} />
+      <JarvisCore />
       <PipelineScene />
       <CameraRig />
       <Preload all />

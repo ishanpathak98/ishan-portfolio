@@ -71,12 +71,21 @@ export default function Hero() {
             <p className="font-mono text-[11px] leading-relaxed text-muted">
               {profile.standing}
             </p>
-            <a
-              href="#pipeline"
-              className="mt-3 inline-block font-mono text-[10px] uppercase tracking-[0.2em] text-ink underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-ember hover:decoration-ember"
-            >
-              Start the pipeline
-            </a>
+            <div className="mt-3 flex flex-wrap justify-end gap-5">
+              <a
+                href="#pipeline"
+                className="inline-block font-mono text-[10px] uppercase tracking-[0.2em] text-ink underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-ember hover:decoration-ember"
+              >
+                Start the pipeline
+              </a>
+              <a
+                href={profile.resume.url}
+                download
+                className="inline-block font-mono text-[10px] uppercase tracking-[0.2em] text-ember underline decoration-ember/40 decoration-1 underline-offset-4 transition-colors hover:decoration-ember"
+              >
+                {profile.resume.label}
+              </a>
+            </div>
           </div>
         </div>
       </div>

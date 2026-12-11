@@ -63,6 +63,14 @@ export default function Contact() {
               <p className="mt-5 font-mono text-[11px] tracking-[0.08em] text-muted">
                 {profile.contact.email}
               </p>
+              <a
+                href={profile.resume.url}
+                download
+                onClick={tap}
+                className="mt-4 inline-flex items-center gap-2 border border-line px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink transition-colors duration-300 hover:border-ember hover:text-ember"
+              >
+                <span aria-hidden="true">↓</span> {profile.resume.label}
+              </a>
             </div>
           </div>
 
