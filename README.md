@@ -127,9 +127,13 @@ A workflow is included at `.github/workflows/deploy.yml`.
 
 ## Content
 
-Resume facts for the narrative chapters; project copy is read from the public
-repositories on `github.com/ishanpathak98` (descriptions and READMEs), with
-JARVIS written up in full from its own source. `src/data/projects.ts` holds the
+Résumé facts for the narrative chapters, and the PDF itself in
+`public/resume/`. The featured case study is the PRAKRAMiS Advisors rebuild:
+four real screenshots in `public/showcase/`, with copy read from that project's
+README, `docs/ARCHITECTURE.md` and `content/site-content.json` — its repository
+is private, so the card says that instead of linking nowhere. Below it, project
+copy is read from the public repositories on `github.com/ishanpathak98`
+(descriptions and READMEs). `src/data/projects.ts` holds the
 nine written-up repositories, followed by one link to the full archive rather
 than an index of every public repo. `repo` is `null` only where nothing is
 published, and the card says so rather than linking nowhere.

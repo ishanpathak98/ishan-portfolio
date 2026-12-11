@@ -31,6 +31,61 @@ export type Project = {
   detail?: ProjectDetail;
 };
 
+/**
+ * The featured case study. Facts read from the Parakrami build itself
+ * (README, docs/ARCHITECTURE.md, docs/ASSETS.md and content/site-content.json),
+ * not from a live deployment: the repository is private and the old company
+ * site is untouched.
+ */
+export const showcase = {
+  id: "prakramis",
+  name: "PRAKRAMiS Advisors",
+  kicker: "Client work · website rebuild",
+  year: "2026",
+  summary:
+    "A full rebuild of the marketing site for a firm of Chartered Accountants, ex-bankers and ex-MNC operators. One content source, ten static routes and a consultation path that works on a phone.",
+  problem:
+    "The firm's live site was one homepage. Every sub-page returned a 404, so four practice areas, 21 services and ten sectors had nowhere to live.",
+  approach:
+    "Next.js App Router with company facts held in one JSON file and typed lookups. A cinematic hero crossfades three locally hosted clips, then falls back to a poster for reduced motion, save-data and slow connections. Services and sectors became static template routes.",
+  outcome:
+    "Ten routes, an accessible consultation form validated with zod and delivered through Resend, a build-time QR code that opens that form, plus sitemap, robots and Organization JSON-LD built only from verified facts. Without an email key the form says so instead of faking success.",
+  role: "Design and build",
+  repoNote: "Private repository — code walkthrough on request.",
+  stack: [
+    "Next.js 16",
+    "React 19",
+    "TypeScript",
+    "Tailwind CSS 4",
+    "Motion",
+    "React Three Fiber",
+    "zod",
+    "Resend",
+  ],
+  shots: [
+    {
+      src: "/showcase/prakramis-home.webp",
+      alt: "Home page of the PRAKRAMiS Advisors site: a full-screen video of an advisor at work, the headline Capital. Clarity. Confidence., and a scan-to-book QR card.",
+      caption: "Home — cinematic hero, three clips, scan-to-book card.",
+    },
+    {
+      src: "/showcase/prakramis-services.webp",
+      alt: "Expertise page: the heading Four practice areas, one capital conversation, above the first practice area, Corporate Finance and Fundraising.",
+      caption: "Expertise — four practice areas across 21 services.",
+    },
+    {
+      src: "/showcase/prakramis-about.webp",
+      alt: "About page: the heading Chartered accountants, bankers and operators — under one roof, the firm statement and two buttons.",
+      caption: "The firm — partners, principles and offices.",
+    },
+    {
+      src: "/showcase/prakramis-contact.webp",
+      alt: "Contact page: the heading A conversation is the shortest route to clarity, a phone number, an email address and the consultation form.",
+      caption: "Contact — phone, email and the validated form.",
+    },
+  ],
+} as const;
+
 const GH = "https://github.com/ishanpathak98";
 
 export const projects: Project[] = [

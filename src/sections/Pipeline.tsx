@@ -119,7 +119,7 @@ export default function Pipeline() {
         <ul className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group) => (
             <li key={group.id} className="lift">
-              <h3 className="text-base font-medium text-ink">{group.title}</h3>
+              <h3 className="text-[1rem] font-medium text-ink">{group.title}</h3>
               <p className="mt-1 font-mono text-[10px] uppercase leading-relaxed tracking-[0.08em] text-muted">
                 {group.items.join(" / ")}
               </p>

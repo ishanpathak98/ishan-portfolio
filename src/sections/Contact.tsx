@@ -54,7 +54,7 @@ export default function Contact() {
                   <span>Start a conversation</span>
                   <span
                     aria-hidden="true"
-                    className="font-mono text-base transition-transform duration-300 group-hover:translate-x-1"
+                    className="font-mono text-[1rem] transition-transform duration-300 group-hover:translate-x-1"
                   >
                     →
                   </span>
