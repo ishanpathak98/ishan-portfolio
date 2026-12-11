@@ -13,11 +13,13 @@ import Contact from "./sections/Contact";
 import { useScrollProgress } from "./hooks/useScrollProgress";
 import { useDeviceTilt } from "./hooks/useDeviceTilt";
 import { useScrollVelocity } from "./hooks/useScrollVelocity";
+import { usePointerField } from "./hooks/usePointerField";
 
 export default function App() {
   const progress = useScrollProgress();
   useDeviceTilt();
   useScrollVelocity();
+  usePointerField();
 
   return (
     <>

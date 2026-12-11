@@ -21,7 +21,7 @@ export default function Hero() {
         <span className="text-ember/80">01 — Intro</span>
       </div>
 
-      <div className="relative py-10 md:py-14">
+      <div className="depth-near relative py-10 md:py-14">
         <Parallax speed={0.05} depth>
           <h1
             id="hero-title"

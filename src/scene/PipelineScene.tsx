@@ -52,7 +52,13 @@ export default function PipelineScene() {
 
     if (group.current) {
       group.current.visible = reveal > 0.01;
-      group.current.rotation.y = sceneState.orbit.x * 0.2 - 0.04;
+      // Pointer and drag both turn the chain, damped so a fast mouse cannot
+      // snap it. The pipeline leans toward the cursor, like a table model.
+      const targetY =
+        sceneState.orbit.x * 0.2 - 0.04 + sceneState.pointer.x * 0.14;
+      const targetX = -sceneState.pointer.y * 0.07;
+      group.current.rotation.y += (targetY - group.current.rotation.y) * 0.07;
+      group.current.rotation.x += (targetX - group.current.rotation.x) * 0.07;
       group.current.position.y = Math.sin(clock.elapsedTime * 0.5) * 0.03;
     }
 

@@ -23,11 +23,11 @@ export default function Projects() {
       <div className="relative flex flex-wrap items-end justify-between gap-6 border-b border-line pb-8">
         <span
           aria-hidden="true"
-          className="type-watermark pointer-events-none absolute -left-2 -top-16 hidden select-none md:block"
+          className="type-watermark depth-far pointer-events-none absolute -left-2 -top-16 hidden select-none md:block"
         >
           05
         </span>
-        <div className="relative">
+        <div className="depth-near relative">
           <p className="type-label text-ember">
             <ScrambleText text="05 — Projects" />
           </p>
@@ -54,7 +54,7 @@ export default function Projects() {
       </div>
 
       {featured?.detail ? (
-        <TiltedCard className="mt-12 max-w-4xl" maxTilt={4}>
+        <TiltedCard className="mt-12 max-w-4xl" maxTilt={7}>
           <article className="border border-line bg-surface/80 p-6 md:p-10">
             <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-5">
               <div>
@@ -132,7 +132,7 @@ export default function Projects() {
 
       <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {rest.map((project, index) => (
-          <TiltedCard key={project.id} maxTilt={5} className="h-full">
+          <TiltedCard key={project.id} maxTilt={8} className="h-full">
             <article className="lift group flex h-full flex-col border border-line bg-surface/60 p-5 hover:border-ember/50 md:p-6">
               <div className="flex items-baseline justify-between gap-3">
                 <span className="font-mono text-[10px] tabular-nums tracking-[0.14em] text-muted/70">

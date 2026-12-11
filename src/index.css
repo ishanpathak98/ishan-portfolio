@@ -31,6 +31,10 @@
   /* Written every frame by useScrollVelocity; read by the type utilities. */
   --vel: 0;
   --vel-abs: 0;
+
+  /* Damped pointer, -1..1 from the viewport centre (usePointerField). */
+  --px: 0;
+  --py: 0;
 }
 
 @layer base {
@@ -176,6 +180,35 @@
       calc(var(--vel) * -16px) 0 0 rgb(var(--c-ember) / 0.16),
       calc(var(--vel) * -34px) 0 0 rgb(var(--c-ink) / 0.06),
       calc(var(--vel) * 10px) 0 0 rgb(var(--c-ink) / 0.04);
+  }
+
+  /* --- Pointer depth (2.5D) ------------------------------------------- */
+  /* Three depths move at different rates, so the page reads as layers.
+     Transforms only: no layout, no paint, no React work per frame. */
+  .depth-far {
+    transform: translate3d(
+      calc(var(--px) * 20px),
+      calc(var(--py) * 14px),
+      0
+    );
+    will-change: transform;
+  }
+
+  .depth-near {
+    transform: translate3d(
+      calc(var(--px) * -11px),
+      calc(var(--py) * -8px),
+      0
+    );
+    will-change: transform;
+  }
+
+  /* Cards lean with the pointer, a couple of degrees at most. */
+  .depth-card {
+    transform: perspective(1200px) rotateY(calc(var(--px) * 2.4deg))
+      rotateX(calc(var(--py) * -2.4deg));
+    transform-origin: center;
+    will-change: transform;
   }
 
   .lift {
@@ -379,7 +412,10 @@
   }
 
   .vel-skew,
-  .smear {
+  .smear,
+  .depth-far,
+  .depth-near,
+  .depth-card {
     transform: none;
     text-shadow: none;
   }

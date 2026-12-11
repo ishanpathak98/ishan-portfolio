@@ -28,7 +28,7 @@ export default function TiltedCard({
     const py = (clientY - rect.top) / rect.height;
 
     element.style.transition = "transform 120ms ease-out";
-    element.style.transform = `perspective(1200px) rotateX(${(0.5 - py) * maxTilt * 2}deg) rotateY(${(px - 0.5) * maxTilt * 2}deg)`;
+    element.style.transform = `perspective(1200px) translateZ(18px) rotateX(${(0.5 - py) * maxTilt * 2}deg) rotateY(${(px - 0.5) * maxTilt * 2}deg) scale(1.008)`;
 
     if (glare.current) {
       glare.current.style.opacity = "1";
@@ -40,7 +40,8 @@ export default function TiltedCard({
     const element = root.current;
     if (!element) return;
     element.style.transition = "transform 600ms cubic-bezier(0.16, 1, 0.3, 1)";
-    element.style.transform = "perspective(1200px) rotateX(0deg) rotateY(0deg)";
+    element.style.transform =
+      "perspective(1200px) translateZ(0) rotateX(0deg) rotateY(0deg) scale(1)";
     if (glare.current) glare.current.style.opacity = "0";
   };
 

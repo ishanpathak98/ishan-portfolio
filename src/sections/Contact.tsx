@@ -15,7 +15,7 @@ export default function Contact() {
     >
       <div
         aria-hidden="true"
-        className="fluid-glow pointer-events-none absolute -inset-x-24 bottom-0 top-1/3 -z-10 opacity-70"
+        className="fluid-glow depth-far pointer-events-none absolute -inset-x-24 bottom-0 top-1/3 -z-10 opacity-70"
       />
 
       <div>

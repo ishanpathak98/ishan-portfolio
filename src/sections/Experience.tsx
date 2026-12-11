@@ -16,11 +16,11 @@ export default function Experience() {
       <div className="relative flex flex-wrap items-end justify-between gap-6 border-b border-line pb-8">
         <span
           aria-hidden="true"
-          className="type-watermark pointer-events-none absolute -left-2 -top-16 hidden select-none md:block"
+          className="type-watermark depth-far pointer-events-none absolute -left-2 -top-16 hidden select-none md:block"
         >
           04
         </span>
-        <div className="relative">
+        <div className="depth-near relative">
           <p className="type-label text-ember">
             <ScrambleText text="04 — Experience" />
           </p>

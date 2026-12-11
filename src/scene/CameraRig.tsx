@@ -35,6 +35,9 @@ export default function CameraRig() {
   const { camera, size } = useThree();
   const lookRef = useRef(new THREE.Vector3(0, 0, 0));
   const fovRef = useRef(PATH[0].fov);
+  // Smoothed pointer and roll, so the camera never snaps to a raw event.
+  const pointer = useRef({ x: 0, y: 0 });
+  const roll = useRef(0);
 
   const keys = useMemo(() => PATH, []);
 
@@ -68,10 +71,19 @@ export default function CameraRig() {
     );
     fovRef.current = a.fov + (b.fov - a.fov) * eased;
 
-    // Pointer parallax — desktop only, and only a nudge.
+    // Pointer parallax — desktop only. Damped, then applied to both the
+    // camera and its look point, so the scene turns toward the cursor.
+    const damp = 0.05;
+    pointer.current.x += (sceneState.pointer.x - pointer.current.x) * damp;
+    pointer.current.y += (sceneState.pointer.y - pointer.current.y) * damp;
+    const px = pointer.current.x;
+    const py = pointer.current.y;
+
     if (size.width >= 768) {
-      desired.x += sceneState.pointer.x * 0.55;
-      desired.y += sceneState.pointer.y * 0.35;
+      desired.x += px * 0.95;
+      desired.y -= py * 0.62;
+      targetLook.x += px * 0.3;
+      targetLook.y -= py * 0.22;
     }
 
     // Touch orbit with inertia.
@@ -90,6 +102,12 @@ export default function CameraRig() {
     look.copy(lookRef.current).lerp(targetLook, 0.1);
     lookRef.current.copy(look);
     camera.lookAt(look);
+
+    // A slight roll away from the cursor sells the 2.5D move without tilting
+    // the horizon enough to be noticed as a tilt.
+    const rollTarget = size.width >= 768 ? -px * 0.028 : 0;
+    roll.current += (rollTarget - roll.current) * 0.06;
+    camera.rotation.z = roll.current;
 
     const perspective = camera as THREE.PerspectiveCamera;
     perspective.fov += (fovRef.current - perspective.fov) * 0.08;

@@ -28,10 +28,10 @@ export default function HudPanel({ children, className = "" }: HudPanelProps) {
     const py = Math.min(Math.max((clientY - rect.top) / rect.height, 0), 1);
 
     panel.style.transition = "transform 140ms ease-out";
-    panel.style.transform = `perspective(1400px) rotateX(${(
+    panel.style.transform = `perspective(1400px) translateZ(20px) rotateX(${(
       (0.5 - py) *
-      4
-    ).toFixed(2)}deg) rotateY(${((px - 0.5) * 6).toFixed(2)}deg)`;
+      5
+    ).toFixed(2)}deg) rotateY(${((px - 0.5) * 8).toFixed(2)}deg)`;
 
     host.style.setProperty("--mx", `${(px * 100).toFixed(2)}%`);
     host.style.setProperty("--my", `${(py * 100).toFixed(2)}%`);
@@ -42,7 +42,8 @@ export default function HudPanel({ children, className = "" }: HudPanelProps) {
     const panel = frame.current;
     if (panel) {
       panel.style.transition = "transform 700ms cubic-bezier(0.16, 1, 0.3, 1)";
-      panel.style.transform = "perspective(1400px) rotateX(0deg) rotateY(0deg)";
+      panel.style.transform =
+        "perspective(1400px) translateZ(0) rotateX(0deg) rotateY(0deg)";
     }
     outer.current?.style.setProperty("--reticle", "0");
   };
