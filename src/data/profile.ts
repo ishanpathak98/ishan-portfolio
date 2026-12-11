@@ -67,11 +67,10 @@ export const profile = {
   /** Chapter list — drives nav + scroll progress labels. */
   chapters: [
     { id: "hero", label: "Intro", index: "01" },
-    { id: "pipeline", label: "Pipeline", index: "02" },
-    { id: "console", label: "Console", index: "03" },
-    { id: "experience", label: "Experience", index: "04" },
-    { id: "projects", label: "Projects", index: "05" },
-    { id: "contact", label: "Contact", index: "06" },
+    { id: "console", label: "Console", index: "02" },
+    { id: "experience", label: "Experience", index: "03" },
+    { id: "projects", label: "Projects", index: "04" },
+    { id: "contact", label: "Contact", index: "05" },
   ] satisfies NavItem[],
 } as const;
 

@@ -309,6 +309,42 @@
   }
 }
 
+/* --- Project reel ------------------------------------------------------- */
+.reel {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 3%,
+    black 97%,
+    transparent
+  );
+}
+
+.reel-track {
+  display: flex;
+  width: max-content;
+  animation: reel 84s linear infinite;
+  will-change: transform;
+}
+
+/* Holds still for a reader, a pointer and a keyboard alike. */
+.reel:hover .reel-track,
+.reel:focus-within .reel-track,
+.reel[data-paused="true"] .reel-track {
+  animation-play-state: paused;
+}
+
+@keyframes reel {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 /* --- Console HUD ------------------------------------------------------- */
 .hud-panel {
   background:
@@ -418,5 +454,16 @@
   .depth-card {
     transform: none;
     text-shadow: none;
+  }
+
+  /* The reel becomes an ordinary horizontal scroller, nothing is hidden. */
+  .reel {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .reel-track {
+    animation: none;
   }
 }

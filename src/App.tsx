@@ -5,7 +5,6 @@ import SiteHeader from "./components/SiteHeader";
 import ChapterRail from "./components/ChapterRail";
 import ClickSpark from "./components/reactbits/ClickSpark";
 import Hero from "./sections/Hero";
-import Pipeline from "./sections/Pipeline";
 import Console from "./sections/Console";
 import Experience from "./sections/Experience";
 import Projects from "./sections/Projects";
@@ -43,8 +42,6 @@ export default function App() {
       <main className="relative z-10">
         <Hero />
         <LiquidDivider />
-        <Pipeline />
-        <LiquidDivider flip />
         <Console />
         <Experience />
         <LiquidDivider />

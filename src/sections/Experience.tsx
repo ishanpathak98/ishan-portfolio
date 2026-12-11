@@ -18,11 +18,11 @@ export default function Experience() {
           aria-hidden="true"
           className="type-watermark depth-far pointer-events-none absolute -left-2 -top-16 hidden select-none md:block"
         >
-          04
+          03
         </span>
         <div className="depth-near relative">
           <p className="type-label text-ember">
-            <ScrambleText text="04 — Experience" />
+            <ScrambleText text="03 — Experience" />
           </p>
           <KineticText
             id="experience-title"

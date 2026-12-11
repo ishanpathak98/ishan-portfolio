@@ -47,8 +47,10 @@ export default function PipelineScene() {
 
   useFrame(({ clock }) => {
     const p = sceneState.progress;
-    // Chapter 02 only: visible while the pipeline chapter is being read.
-    const reveal = smoothstep(0.12, 0.2, p) * (1 - smoothstep(0.32, 0.4, p));
+    // Only while the console chapter (where the stages are read) is on screen.
+    const { start, end } = sceneState.pipelineWindow;
+    const reveal =
+      smoothstep(start, start + 0.06, p) * (1 - smoothstep(end - 0.06, end, p));
 
     if (group.current) {
       group.current.visible = reveal > 0.01;
@@ -62,7 +64,8 @@ export default function PipelineScene() {
       group.current.position.y = Math.sin(clock.elapsedTime * 0.5) * 0.03;
     }
 
-    const through = clamp((p - 0.15) / 0.16) * STAGE_COUNT;
+    const span = Math.max(end - start, 0.01);
+    const through = clamp((p - start) / span) * STAGE_COUNT;
 
     rings.current.forEach((mesh, index) => {
       if (!mesh) return;

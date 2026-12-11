@@ -20,7 +20,7 @@ export default function Contact() {
 
       <div>
         <p className="type-label text-ember">
-          <ScrambleText text="06 — Contact" />
+          <ScrambleText text="05 — Contact" />
         </p>
 
         <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-20">

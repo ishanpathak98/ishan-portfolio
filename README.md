@@ -1,9 +1,9 @@
 # Ishan Pathak — portfolio
 
 A scrollytelling portfolio: one fixed Three.js canvas reads scroll progress and
-flies the camera through six chapters — intro, pipeline, console, experience,
-projects, contact — behind a second atmospheric layer of matrix glyphs, flow
-particles and a slow thermal plume.
+flies the camera through five chapters — intro, console, experience, projects,
+contact — behind a second atmospheric layer of matrix glyphs, flow particles and
+a slow thermal plume.
 
 ## Stack
 
@@ -36,7 +36,7 @@ Node 20+ is expected. (Bun also works: `bun install && bun run dev`.)
 ```
 src/
   scene/        Lattice, JarvisCore, PipelineScene, CameraRig, Scene (fixed layer), SceneCanvas
-  sections/     Hero, Pipeline, Console, Experience, Projects, Contact
+  sections/     Hero, Console, Experience, Projects, Contact
   components/fx/         Atmosphere, LiquidDivider, Parallax
   components/hud/        HudPanel, MatrixRain, Gauge, Sparkline
   components/reactbits/  SplitText, BlurText, CountUp, TiltedCard, Magnet,

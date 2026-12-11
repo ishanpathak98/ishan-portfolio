@@ -15,4 +15,10 @@ export const sceneState = {
   tilt: { x: 0, y: 0 },
   /** True when the user asked for reduced motion. */
   reduced: false,
+  /**
+   * Scroll window of the console chapter, as page fractions. Console writes
+   * these once it is laid out, so the pipeline model lights up over that
+   * chapter and nowhere else, whatever the page height.
+   */
+  pipelineWindow: { start: 0.12, end: 0.4 },
 };

@@ -6,6 +6,7 @@ import KineticText from "../components/reactbits/KineticText";
 import ScrambleText from "../components/reactbits/ScrambleText";
 import { consoleStages } from "../data/console";
 import { tap } from "../lib/tap";
+import { sceneState } from "../scene/sceneState";
 
 const STEP_MS = 620;
 
@@ -14,6 +15,7 @@ export default function Console() {
   const [running, setRunning] = useState(false);
   const [clock, setClock] = useState("--:--:--");
   const timers = useRef<number[]>([]);
+  const root = useRef<HTMLElement>(null);
 
   const stage = consoleStages[active];
   const total = consoleStages.length;
@@ -38,6 +40,37 @@ export default function Console() {
     return () => {
       timers.current.forEach((id) => window.clearTimeout(id));
       timers.current = [];
+    };
+  }, []);
+
+  // Tell the scene which slice of the page this chapter owns, so the 3D
+  // pipeline model shows here and only here.
+  useEffect(() => {
+    const element = root.current;
+    if (!element) return;
+
+    const measure = () => {
+      const rect = element.getBoundingClientRect();
+      const top = rect.top + window.scrollY;
+      const max = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        1
+      );
+      const start = (top - window.innerHeight * 0.35) / max;
+      const end = (top + rect.height - window.innerHeight * 0.25) / max;
+      sceneState.pipelineWindow.start = Math.min(Math.max(start, 0), 0.95);
+      sceneState.pipelineWindow.end = Math.min(
+        Math.max(end, sceneState.pipelineWindow.start + 0.05),
+        1
+      );
+    };
+
+    measure();
+    const late = window.setTimeout(measure, 800);
+    window.addEventListener("resize", measure);
+    return () => {
+      window.clearTimeout(late);
+      window.removeEventListener("resize", measure);
     };
   }, []);
 
@@ -78,6 +111,7 @@ export default function Console() {
 
   return (
     <section
+      ref={root}
       id="console"
       data-chapter="console"
       aria-labelledby="console-title"
@@ -88,11 +122,11 @@ export default function Console() {
           aria-hidden="true"
           className="type-watermark depth-far pointer-events-none absolute -left-2 -top-16 hidden select-none md:block"
         >
-          03
+          02
         </span>
         <div className="depth-near relative">
           <p className="type-label text-ember">
-            <ScrambleText text="03 — Console" />
+            <ScrambleText text="02 — Console" />
           </p>
           <KineticText
             id="console-title"

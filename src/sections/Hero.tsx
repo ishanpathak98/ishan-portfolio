@@ -73,10 +73,10 @@ export default function Hero() {
             </p>
             <div className="mt-3 flex flex-wrap justify-end gap-5">
               <a
-                href="#pipeline"
+                href="#console"
                 className="inline-block font-mono text-[10px] uppercase tracking-[0.2em] text-ink underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-ember hover:decoration-ember"
               >
-                Start the pipeline
+                Watch it run
               </a>
               <a
                 href={profile.resume.url}

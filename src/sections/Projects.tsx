@@ -1,13 +1,7 @@
-import TiltedCard from "../components/reactbits/TiltedCard";
+import RepoReel from "../components/fx/RepoReel";
 import KineticText from "../components/reactbits/KineticText";
 import ScrambleText from "../components/reactbits/ScrambleText";
 import { githubProfile, projects, showcase } from "../data/projects";
-
-const STATUS_LABEL: Record<string, string> = {
-  shipped: "Shipped",
-  "in-progress": "In progress",
-  experiment: "Experiment",
-};
 
 export default function Projects() {
   return (
@@ -22,11 +16,11 @@ export default function Projects() {
           aria-hidden="true"
           className="type-watermark depth-far pointer-events-none absolute -left-2 -top-16 hidden select-none md:block"
         >
-          05
+          04
         </span>
         <div className="depth-near relative">
           <p className="type-label text-ember">
-            <ScrambleText text="05 — Projects" />
+            <ScrambleText text="04 — Projects" />
           </p>
           <KineticText
             id="projects-title"
@@ -50,7 +44,7 @@ export default function Projects() {
         </div>
       </div>
 
-      <article className="mt-12 border border-line bg-surface/70">
+      <article className="mt-12 border border-line bg-surface">
         <div className="grid gap-10 border-b border-line p-6 md:grid-cols-[minmax(0,1fr)_18rem] md:p-10">
           <div>
             <p className="type-label text-ember">{showcase.kicker}</p>
@@ -112,17 +106,21 @@ export default function Projects() {
           ))}
         </div>
 
-        <dl className="grid gap-px border-t border-line bg-line/60 md:grid-cols-3">
+        <dl className="grid gap-px border-t border-line bg-line md:grid-cols-3">
           {[
             { label: "Problem", body: showcase.problem },
             { label: "Approach", body: showcase.approach },
             { label: "Outcome", body: showcase.outcome },
           ].map((item) => (
-            <div key={item.label} className="bg-base/80 p-6 md:p-7">
-              <dt className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
+            <div key={item.label} className="bg-raised p-6 md:p-8">
+              <dt className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ember">
+                <span
+                  aria-hidden="true"
+                  className="block h-px w-4 bg-ember"
+                />
                 {item.label}
               </dt>
-              <dd className="mt-3 text-sm leading-relaxed text-ink/80">
+              <dd className="mt-4 text-[0.95rem] leading-[1.7] text-ink">
                 {item.body}
               </dd>
             </div>
@@ -130,62 +128,7 @@ export default function Projects() {
         </dl>
       </article>
 
-      <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {projects.map((project, index) => (
-          <TiltedCard key={project.id} maxTilt={8} className="h-full">
-            <article className="lift group flex h-full flex-col border border-line bg-surface/60 p-5 hover:border-ember/50 md:p-6">
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="font-mono text-[10px] tabular-nums tracking-[0.14em] text-muted/70">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-ember/80">
-                  {STATUS_LABEL[project.status]}
-                </span>
-              </div>
-
-              <h3 className="mt-4 font-mono text-lg tracking-[-0.02em] text-ink transition-colors duration-300 group-hover:text-ember">
-                {project.name}
-              </h3>
-              <p className="type-label mt-2">
-                {project.kind} · {project.year}
-              </p>
-
-              <p className="mt-4 flex-1 text-sm leading-relaxed text-ink/70">
-                {project.summary}
-              </p>
-
-              <ul className="mt-5 flex flex-wrap gap-1.5">
-                {project.stack.slice(0, 4).map((tool) => (
-                  <li
-                    key={tool}
-                    className="border border-line/80 px-1.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em] text-muted"
-                  >
-                    {tool}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-5 flex items-center justify-between gap-3 border-t border-line/80 pt-3">
-                <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
-                  {project.language ?? "—"}
-                </span>
-                {project.repo ? (
-                  <a
-                    href={project.repo}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink/80 underline decoration-line underline-offset-4 transition-colors hover:text-ember hover:decoration-ember"
-                  >
-                    Repo ↗
-                  </a>
-                ) : (
-                  <span className="font-mono text-[10px] text-muted">Local</span>
-                )}
-              </div>
-            </article>
-          </TiltedCard>
-        ))}
-      </div>
+      <RepoReel items={projects} />
 
       <div className="mt-16 flex flex-wrap items-baseline justify-between gap-3 border-t border-line pt-6">
         <p className="type-label">Older work and experiments</p>
