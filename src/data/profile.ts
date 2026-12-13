@@ -67,7 +67,7 @@ export const profile = {
   /** Chapter list — drives nav + scroll progress labels. */
   chapters: [
     { id: "hero", label: "Intro", index: "01" },
-    { id: "console", label: "Console", index: "02" },
+    { id: "console", label: "How it works", index: "02" },
     { id: "experience", label: "Experience", index: "03" },
     { id: "projects", label: "Projects", index: "04" },
     { id: "contact", label: "Contact", index: "05" },

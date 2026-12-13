@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import HudPanel from "../components/hud/HudPanel";
 import Gauge from "../components/hud/Gauge";
-import Sparkline from "../components/hud/Sparkline";
 import KineticText from "../components/reactbits/KineticText";
 import ScrambleText from "../components/reactbits/ScrambleText";
 import { consoleStages } from "../data/console";
@@ -126,18 +125,18 @@ export default function Console() {
         </span>
         <div className="depth-near relative">
           <p className="type-label text-ember">
-            <ScrambleText text="02 — Console" />
+            <ScrambleText text="02 — How it works" />
           </p>
           <KineticText
             id="console-title"
             as="h2"
-            text="Watch it run."
+            text="From idea to live."
             className="type-display mt-6 text-ink"
           />
         </div>
         <p className="relative max-w-sm font-mono text-[11px] leading-relaxed text-muted">
-          Pick a stage, or run the whole thing. Every number here is from work I
-          shipped; the telemetry around it is simulated, and labelled so.
+          No code here. Pick a step to see, in plain words, what happens to a
+          change on its way to you.
         </p>
       </div>
 
@@ -148,19 +147,19 @@ export default function Console() {
               aria-hidden="true"
               className="h-1.5 w-1.5 animate-pulse rounded-full bg-ember"
             />
-            ishp-ops / ap-south-1
+            ishan / bengaluru
           </span>
           <span className="flex items-center gap-4">
             <span className="tabular-nums">IST {clock}</span>
             <span className="border border-line px-2 py-0.5 text-[9px]">
-              simulated
+              five steps
             </span>
           </span>
         </div>
 
         <div
           role="group"
-          aria-label="Pipeline stages"
+          aria-label="Steps in the journey"
           className="mt-5 flex flex-wrap gap-2"
         >
           {consoleStages.map((item, step) => {
@@ -207,7 +206,7 @@ export default function Console() {
               {stage.status}
             </p>
             <p className="mt-1 text-center font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
-              {stage.tools}
+              step {index} of 0{total}
             </p>
           </div>
 
@@ -221,54 +220,29 @@ export default function Console() {
               </p>
             </div>
 
-            <dl className="grid gap-px overflow-hidden border border-line/80 bg-line/60 sm:grid-cols-3">
-              {stage.kpis.map((kpi) => (
-                <div key={kpi.label} className="bg-base/80 p-4">
+            <dl className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-3">
+              {stage.facts.map((fact) => (
+                <div key={fact.label} className="bg-raised p-4">
                   <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
-                    {kpi.label}
+                    {fact.label}
                   </dt>
-                  <dd className="mt-1.5 font-mono text-xl font-medium tabular-nums text-ink">
-                    {kpi.value}
-                    <span className="mt-2 block font-sans text-[11px] font-normal leading-snug tracking-normal text-ink/55">
-                      {kpi.note}
+                  <dd className="mt-2 text-[1rem] font-medium leading-snug text-ink">
+                    {fact.value}
+                    <span className="mt-1.5 block text-[11px] font-normal leading-snug text-muted">
+                      {fact.note}
                     </span>
                   </dd>
                 </div>
               ))}
             </dl>
 
-            <div className="border border-line/70 p-4">
-              <div className="flex items-baseline justify-between gap-4 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
-                <span>Throughput · last 40m</span>
-                <span className="text-ember/80">simulated</span>
-              </div>
-              <div className="mt-3">
-                <Sparkline key={stage.id} values={stage.load} />
-              </div>
-            </div>
-
-            <div className="border border-line/70 bg-base/70 p-4">
-              <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
-                Stream
+            <div className="border-l-2 border-ember/60 bg-surface/60 py-3 pl-4">
+              <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-ember">
+                Why it matters to you
               </p>
-              <ul
-                aria-live="polite"
-                aria-atomic="false"
-                className="mt-3 space-y-1.5 font-mono text-[11px] leading-relaxed"
-              >
-                {stage.logs.map((line, lineIndex) => (
-                  <li
-                    key={`${stage.id}-${line}`}
-                    className="hud-line flex min-w-0 gap-2 text-ink/70"
-                    style={{ animationDelay: `${lineIndex * 70}ms` }}
-                  >
-                    <span aria-hidden="true" className="shrink-0 text-ember/70">
-                      ›
-                    </span>
-                    <span className="break-words">{line}</span>
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink">
+                {stage.meaning}
+              </p>
             </div>
           </div>
         </div>
@@ -286,10 +260,10 @@ export default function Console() {
                 running ? "animate-ping" : ""
               }`}
             />
-            {running ? "Running pipeline" : "Run pipeline"}
+            {running ? "Walking through" : "Play the five steps"}
           </button>
           <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
-            {running ? `stage 0${active + 1} / 0${total}` : "idle · no live data"}
+            {running ? `step ${index} of 0${total}` : "pick a step, or play them"}
           </p>
         </div>
       </HudPanel>

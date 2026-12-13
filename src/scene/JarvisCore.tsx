@@ -57,7 +57,7 @@ export default function JarvisCore() {
     const surge = pulse.current;
 
     const p = sceneState.progress;
-    const presenceTarget = p < 0.18 || p > 0.8 ? 1 : 0.3;
+    const presenceTarget = p < 0.18 || p > 0.8 ? 1 : 0.22;
     presence.current += (presenceTarget - presence.current) * 0.04;
     const level = presence.current;
 
@@ -81,7 +81,7 @@ export default function JarvisCore() {
 
     if (core.current) {
       const material = core.current.material as THREE.MeshStandardMaterial;
-      material.emissiveIntensity = (1.2 + beat * 0.6 + surge * 2.4) * level;
+      material.emissiveIntensity = (0.8 + beat * 0.4 + surge * 2) * level;
       core.current.scale.setScalar(1 + surge * 0.09 + beat * 0.015);
       core.current.rotation.y = t * 0.12;
     }
@@ -90,12 +90,12 @@ export default function JarvisCore() {
       shell.current.rotation.y = -t * 0.055;
       shell.current.rotation.x = t * 0.035;
       const shellMaterial = shell.current.material as THREE.MeshBasicMaterial;
-      shellMaterial.opacity = 0.24 * level;
+      shellMaterial.opacity = 0.14 * level;
     }
 
     if (halo.current) {
       const material = halo.current.material as THREE.MeshBasicMaterial;
-      material.opacity = (0.05 + beat * 0.03 + surge * 0.07) * level;
+      material.opacity = (0.03 + beat * 0.02 + surge * 0.06) * level;
       halo.current.scale.setScalar(1 + beat * 0.02 + surge * 0.06);
     }
 
@@ -105,18 +105,18 @@ export default function JarvisCore() {
       ring.rotation.z = t * (0.09 + index * 0.06) * direction;
       ring.rotation.x = Math.PI / 2 + Math.sin(t * 0.22 + index * 1.7) * 0.26;
       const material = ring.material as THREE.MeshBasicMaterial;
-      material.opacity = (0.26 + beat * 0.1 + surge * 0.28) * level;
+      material.opacity = (0.16 + beat * 0.07 + surge * 0.26) * level;
     });
 
     if (light.current) {
-      light.current.intensity = (6 + beat * 3 + surge * 16) * level;
+      light.current.intensity = (3.5 + beat * 1.8 + surge * 12) * level;
     }
 
     if (dust.current) {
       dust.current.rotation.y = -t * 0.02;
       dust.current.rotation.z = Math.sin(t * 0.1) * 0.08;
       const dustMaterial = dust.current.material as THREE.PointsMaterial;
-      dustMaterial.opacity = 0.55 * level;
+      dustMaterial.opacity = 0.34 * level;
     }
   });
 
@@ -143,7 +143,7 @@ export default function JarvisCore() {
           color="#ff5c2b"
           wireframe
           transparent
-          opacity={0.24}
+          opacity={0.14}
           depthWrite={false}
           toneMapped={false}
           fog={false}
@@ -163,7 +163,7 @@ export default function JarvisCore() {
           <meshBasicMaterial
             color={index === 1 ? "#ff8a5c" : "#ff5c2b"}
             transparent
-            opacity={0.3}
+            opacity={0.16}
             depthWrite={false}
             toneMapped={false}
             fog={false}
@@ -177,7 +177,7 @@ export default function JarvisCore() {
         <meshBasicMaterial
           color="#ff5c2b"
           transparent
-          opacity={0.06}
+          opacity={0.035}
           blending={THREE.AdditiveBlending}
           depthWrite={false}
           side={THREE.BackSide}
@@ -195,7 +195,7 @@ export default function JarvisCore() {
           color="#ff8a5c"
           size={0.028}
           transparent
-          opacity={0.55}
+          opacity={0.34}
           blending={THREE.AdditiveBlending}
           depthWrite={false}
           sizeAttenuation

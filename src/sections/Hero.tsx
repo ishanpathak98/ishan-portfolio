@@ -76,7 +76,7 @@ export default function Hero() {
                 href="#console"
                 className="inline-block font-mono text-[10px] uppercase tracking-[0.2em] text-ink underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-ember hover:decoration-ember"
               >
-                Watch it run
+                See how it works
               </a>
               <a
                 href={profile.resume.url}
